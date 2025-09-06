@@ -7,7 +7,9 @@
 <body>
 
 <div id="container" class="container container-md mt-5">
-    <h1>Add Customer</h1>
+
+    <h1 th:if="${customer.customerId ==null} " >Add Customer</h1>
+    <h1 th:if="${customer.customerId !=null} " >Update Customer</h1>
     <hr>
     <form th:action="@{/customer/add}" th:object="${customer}" th:method="post">
 
@@ -26,7 +28,7 @@
             <input type="text"  th:field="*{address}" class="form-control" id="address" placeholder="Enter your address">
         </div>
         <div class="d-grid gap-2 col-6 mx-auto">
-            <input type="submit" class="btn btn-primary"  value="Add Customer">
+            <input type="submit" class="btn btn-primary"  th:value="${customer.customerId!=null}?'Update Customer':'Add Customer'">
         </div>
     </form>
 </div>

@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
+
 @Service
 public class CustomerMgmtService implements ICustomerService{
 
@@ -26,11 +28,17 @@ public class CustomerMgmtService implements ICustomerService{
 
     @Override
     public String deleteCustomer(Long id) {
-        return "";
+        Optional<Customer> opt = repo.findById(id);
+        opt.ifPresent(customer ->{ repo.delete(customer);
+        });
+        opt.orElseThrow(()->new RuntimeException("Customer not found"));
+        return "Customer deleted successfully";
+
     }
 
     @Override
     public Customer getCustomerById(Long id) {
-        return null;
+         Optional<Customer> opt=repo.findById(id);
+         return opt.orElse(null);
     }
 }

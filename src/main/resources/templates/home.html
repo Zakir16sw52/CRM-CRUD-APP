@@ -29,8 +29,8 @@
                     <td th:text="${customer.address}"></td>
                     <td>
 
-                        <a th:href="@{'/customer/home?id='+${customer.customerId}}" class="btn btn-primary">Update</a>
-                        <a th:href="@{'/customer/home?id='+${customer.customerId}}" class="btn btn-danger">Delete</a>
+                        <a th:href="@{'/customer/update/'+${customer.customerId}}" class="btn btn-primary">Update</a>
+                        <a th:href="@{'/customer/delete/'+${customer.customerId}}" class="btn btn-danger">Delete</a>
                     </td>
                 </tr>
 
